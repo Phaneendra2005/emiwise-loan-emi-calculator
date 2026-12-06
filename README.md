@@ -18,6 +18,14 @@
 
 ---
 
+## Live Demo and Repository
+
+**Live Project:** [EMIWISE Loan EMI Calculator](https://emiwise-loan-emi-calculator.vercel.app/)
+
+**GitHub Repository:** [View Source Code](https://github.com/Phaneendra2005/emiwise-loan-emi-calculator)
+
+---
+
 ## Overview
 
 EMIWISE is a modern loan EMI calculator designed to make financial planning simpler and more transparent.
@@ -26,21 +34,17 @@ Users can enter a loan amount, annual interest rate, and repayment tenure to ins
 
 The application combines accurate reducing-balance financial calculations with an elegant user interface, interactive visualizations, and a detailed month-by-month amortization schedule.
 
-**Live Project:** [EMIWISE](https://github.com/Phaneendra2005/emiwise-loan-emi-calculator)
-
-**GitHub Repository:** [View Source Code](https://github.com/Phaneendra2005/emiwise-loan-emi-calculator)
-
 ## Screenshots
 
 ### Desktop Interface
 
 ![EMIWISE Desktop Screenshot](screenshots/emiwise-desktop.png)
 
-### Mobile Interface — View 1
+### Mobile Interface: View 1
 
 ![EMIWISE Mobile Screenshot 1](screenshots/emiwise-mobile1.png)
 
-### Mobile Interface — View 2
+### Mobile Interface: View 2
 
 ![EMIWISE Mobile Screenshot 2](screenshots/emiwise-mobile2.png)
 
@@ -53,12 +57,14 @@ The application combines accurate reducing-balance financial calculations with a
 ## Features
 
 ### 1. Real-Time EMI Calculation
+
 - Calculates monthly EMI using the standard reducing-balance method.
 - Instantly updates results when loan inputs change.
 - Handles zero-interest loans correctly.
 - Maintains full floating-point precision internally.
 
 ### 2. Interactive Loan Configuration
+
 - Editable loan amount input.
 - Annual interest rate input.
 - Loan tenure selection in years and months.
@@ -67,6 +73,7 @@ The application combines accurate reducing-balance financial calculations with a
 - Indian currency formatting.
 
 ### 3. Financial Breakdown
+
 - Monthly EMI.
 - Principal amount.
 - Total interest payable.
@@ -75,6 +82,7 @@ The application combines accurate reducing-balance financial calculations with a
 - Interactive financial breakdown visualization.
 
 ### 4. Amortization Schedule
+
 - Detailed month-by-month repayment schedule.
 - Opening outstanding balance.
 - Monthly EMI.
@@ -84,6 +92,7 @@ The application combines accurate reducing-balance financial calculations with a
 - Paginated schedule for easier navigation.
 
 ### 5. Additional Functionality
+
 - Reset calculator to default values.
 - Copy loan calculation summary.
 - Download complete repayment details as CSV.
@@ -91,6 +100,7 @@ The application combines accurate reducing-balance financial calculations with a
 - Responsive mobile navigation.
 
 ### 6. Input Validation
+
 - Loan amount: ₹1,000 to ₹10 crore.
 - Annual interest rate: 0% to 36%.
 - Loan tenure: 1 to 360 months.
@@ -99,6 +109,7 @@ The application combines accurate reducing-balance financial calculations with a
 - Prevents misleading calculations from invalid inputs.
 
 ### 7. Responsive and Accessible Design
+
 - Desktop, tablet and mobile support.
 - Semantic HTML structure.
 - Keyboard accessibility.
@@ -175,7 +186,8 @@ emiwise-loan-emi-calculator/
 ├── screenshots/
 │   ├── emiwise-desktop.png
 │   ├── emiwise-mobile1.png
-│   └── emiwise-mobile2.png
+│   ├── emiwise-mobile2.png
+│   └── emiwise-breakdown.png
 │
 ├── src/
 │   ├── components/
@@ -271,7 +283,7 @@ The optimized production files are generated inside the `dist/` directory.
 
 The application includes unit tests covering financial calculations, amortization generation, validation and currency formatting.
 
-**Test results: 12/12 passing**
+**Test Results: 12/12 Passing**
 
 Test scenarios include:
 
@@ -320,7 +332,7 @@ Potential enhancements include:
 
 **Phaneendra Kanduri**
 
-B.Tech Computer Science and Engineering — Cyber Security
+B.Tech Computer Science and Engineering, Cyber Security
 
 - **GitHub:** [Phaneendra2005](https://github.com/Phaneendra2005)
 - **LinkedIn:** [Phaneendra Kanduri](https://www.linkedin.com/in/phaneendra-kanduri/)
