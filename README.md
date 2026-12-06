@@ -1,4 +1,4 @@
-# EMIWISE — Loan EMI Calculator
+# EMIWISE - Loan EMI Calculator
 
 <p align="center">
   <strong>Clarity in every payment.</strong>
