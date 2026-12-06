@@ -1,69 +1,288 @@
 # EMIWISE — Loan EMI Calculator
 
-**Clarity in every payment.**
+<p align="center">
+  <strong>Clarity in every payment.</strong>
+</p>
 
-EMIWISE is a production-quality Loan EMI Calculator built with React 19 and Vite. Designed with a restrained fintech aesthetic, it delivers instant reducing-balance EMI calculations, transparent principal-versus-interest breakdowns, real-time input validation, and a complete month-by-month amortization schedule—all running locally in the browser with zero backend dependencies.
+<p align="center">
+  A premium, responsive Loan EMI Calculator built with React that helps users estimate monthly loan payments, understand interest costs, and explore detailed repayment schedules.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" alt="React 19" />
+  <img src="https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white" alt="Vite 6" />
+  <img src="https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?logo=javascript&logoColor=black" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/Tests-12%2F12%20Passing-success" alt="Tests Passing" />
+  <img src="https://img.shields.io/badge/Responsive-Yes-success" alt="Responsive" />
+</p>
 
 ---
 
-## Key Features
+## Overview
 
-- **Instant EMI Calculation:** Real-time monthly EMI, total interest payable, and total repayment updates as you type or adjust sliders.
-- **Synchronized Controls:** Bidirectional synchronization between editable numerical inputs (with Indian Rupee `en-IN` grouping) and range sliders, plus quick tenure presets (`1Y`–`30Y`) and combined years/months entry.
-- **Visual Principal vs. Interest Breakdown:** Accessible SVG donut chart with exact percentages and clear legend.
-- **Amortization Schedule:** Expandable, paginated month-by-month repayment table showing opening balance, monthly EMI, principal paid, interest paid, and remaining balance.
-- **Real Input Validation:** Rejects empty, negative, non-numeric, and out-of-range values with clear inline error messages and prevents misleading calculations.
-- **Export & Share:** One-click clipboard summary copy and clean CSV download of the loan summary and full amortization schedule.
-- **Accessible & Responsive:** Semantic HTML, ARIA attributes, keyboard navigation, `prefers-reduced-motion` support, and responsive layouts from `320px` mobile to `1440px+` desktop.
+EMIWISE is a modern loan EMI calculator designed to make financial planning simpler and more transparent.
+
+Users can enter a loan amount, annual interest rate, and repayment tenure to instantly calculate their estimated monthly EMI, total interest payable, and total repayment amount.
+
+The application combines accurate reducing-balance financial calculations with an elegant user interface, interactive visualizations, and a detailed month-by-month amortization schedule.
+
+**Live Project:** [EMIWISE](https://github.com/Phaneendra2005/emiwise-loan-emi-calculator)
+
+**GitHub Repository:** [View Source Code](https://github.com/Phaneendra2005/emiwise-loan-emi-calculator)
+
+## Screenshots
+
+### Desktop Interface
+
+![EMIWISE Desktop Screenshot](screenshots/emiwise-desktop.png)
+
+### Mobile Interface — View 1
+
+![EMIWISE Mobile Screenshot 1](screenshots/emiwise-mobile1.png)
+
+### Mobile Interface — View 2
+
+![EMIWISE Mobile Screenshot 2](screenshots/emiwise-mobile2.png)
+
+---
+
+## Features
+
+### 1. Real-Time EMI Calculation
+- Calculates monthly EMI using the standard reducing-balance method.
+- Instantly updates results when loan inputs change.
+- Handles zero-interest loans correctly.
+- Maintains full floating-point precision internally.
+
+### 2. Interactive Loan Configuration
+- Editable loan amount input.
+- Annual interest rate input.
+- Loan tenure selection in years and months.
+- Synchronized range sliders.
+- Quick tenure presets: 1, 3, 5, 10, 20 and 30 years.
+- Indian currency formatting.
+
+### 3. Financial Breakdown
+- Monthly EMI.
+- Principal amount.
+- Total interest payable.
+- Total repayment amount.
+- Principal and interest percentages.
+- Interactive financial breakdown visualization.
+
+### 4. Amortization Schedule
+- Detailed month-by-month repayment schedule.
+- Opening outstanding balance.
+- Monthly EMI.
+- Principal paid.
+- Interest paid.
+- Remaining loan balance.
+- Paginated schedule for easier navigation.
+
+### 5. Additional Functionality
+- Reset calculator to default values.
+- Copy loan calculation summary.
+- Download complete repayment details as CSV.
+- Instant calculation updates.
+- Responsive mobile navigation.
+
+### 6. Input Validation
+- Loan amount: ₹1,000 to ₹10 crore.
+- Annual interest rate: 0% to 36%.
+- Loan tenure: 1 to 360 months.
+- Rejects invalid, negative and out-of-range values.
+- Displays clear validation messages.
+- Prevents misleading calculations from invalid inputs.
+
+### 7. Responsive and Accessible Design
+- Desktop, tablet and mobile support.
+- Semantic HTML structure.
+- Keyboard accessibility.
+- Visible focus indicators.
+- Accessible form labels.
+- Reduced-motion support.
+- Responsive layouts without horizontal page overflow.
 
 ---
 
 ## Technology Stack
 
-- **React 19** (Functional components & Hooks)
-- **Vite 6** (Development server & production bundler)
-- **Modern CSS3** (Custom properties, CSS Grid/Flexbox, tabular numerals)
-- **Lucide React** (Crisp UI icons)
-- **Node.js Test Runner** (`node --test` for calculation and validation unit tests)
+| Technology | Purpose |
+|---|---|
+| React 19 | Component-based UI development |
+| Vite 6 | Development server and build tooling |
+| JavaScript ES6+ | Application logic |
+| CSS3 | Responsive styling and layouts |
+| Lucide React | Interface icons |
+| SVG | Financial breakdown visualization |
+| Node.js Test Runner | Unit testing |
+| Intl.NumberFormat | Indian currency formatting |
 
 ---
 
-## Screenshots
+## EMI Calculation Formula
 
-> Add application screenshots to a `docs/screenshots/` folder and reference them here:
->
-> 1. Run `npm run dev` and open the app in your browser.
-> 2. Capture desktop (`1440×900`) and mobile (`375×812`) views.
-> 3. Save them as `docs/screenshots/desktop.png` and `docs/screenshots/mobile.png` and embed them below:
->
-> ```markdown
-> ![EMIWISE Desktop View](docs/screenshots/desktop.png)
-> ![EMIWISE Mobile View](docs/screenshots/mobile.png)
-> ```
+EMIWISE uses the standard reducing-balance EMI formula:
+
+\[
+EMI = \frac{P \times r \times (1+r)^n}{(1+r)^n-1}
+\]
+
+Where:
+
+- **P** = Principal loan amount.
+- **r** = Monthly interest rate (Annual interest rate / 12 / 100).
+- **n** = Total number of monthly installments.
+
+### Zero Interest Rate
+
+When the annual interest rate is zero:
+
+\[
+EMI = \frac{P}{n}
+\]
+
+### Additional Calculations
+
+**Total Payment:**
+
+\[
+TotalPayment = EMI \times n
+\]
+
+**Total Interest:**
+
+\[
+TotalInterest = TotalPayment - P
+\]
+
+All calculations are performed locally in the browser.
 
 ---
 
-## Installation
+## Project Structure
 
-Ensure **Node.js 18+** and **npm** are installed, then run:
+```text
+emiwise-loan-emi-calculator/
+│
+├── public/
+│   └── favicon.svg
+│
+├── screenshots/
+│   ├── emiwise-desktop.png
+│   ├── emiwise-mobile1.png
+│   └── emiwise-mobile2.png
+│
+├── src/
+│   ├── components/
+│   │   ├── Header.jsx
+│   │   ├── Hero.jsx
+│   │   ├── LoanCalculator.jsx
+│   │   ├── LoanInput.jsx
+│   │   ├── EMIResults.jsx
+│   │   ├── BreakdownChart.jsx
+│   │   ├── AmortizationSchedule.jsx
+│   │   └── Footer.jsx
+│   │
+│   ├── utils/
+│   │   ├── calculateEMI.js
+│   │   ├── formatCurrency.js
+│   │   └── validation.js
+│   │
+│   ├── App.jsx
+│   ├── App.css
+│   ├── index.css
+│   └── main.jsx
+│
+├── tests/
+│   └── emi.test.js
+│
+├── .gitignore
+├── index.html
+├── package.json
+├── package-lock.json
+├── vite.config.js
+└── README.md
+```
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+Make sure you have installed:
+
+- Node.js (18 or later recommended).
+- npm.
+- Git.
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Phaneendra2005/emiwise-loan-emi-calculator.git
+```
+
+### 2. Navigate to the Project
+
+```bash
+cd emiwise-loan-emi-calculator
+```
+
+### 3. Install Dependencies
 
 ```bash
 npm install
 ```
 
----
-
-## Local Development
-
-Start the Vite development server:
+### 4. Start Development Server
 
 ```bash
 npm run dev
 ```
 
-Open the local URL printed in the terminal (typically `http://localhost:5173`).
+Open the local URL displayed in your terminal, usually:
 
-Run unit tests for the calculation engine, validation, and formatting utilities:
+```text
+http://localhost:5173/
+```
+
+### 5. Run Unit Tests
+
+```bash
+npm test
+```
+
+### 6. Create Production Build
+
+```bash
+npm run build
+```
+
+The optimized production files are generated inside the `dist/` directory.
+
+---
+
+## Testing
+
+The application includes unit tests covering financial calculations, amortization generation, validation and currency formatting.
+
+**Test results: 12/12 passing**
+
+Test scenarios include:
+
+| Test Scenario | Expected Result |
+|---|---|
+| ₹10,00,000 at 8.5% for 60 months | EMI ≈ ₹20,516.53 |
+| ₹1,00,000 at 0% for 12 months | EMI ≈ ₹8,333.33 |
+| ₹5,00,000 at 12% for 24 months | EMI ≈ ₹23,536.74 |
+| ₹10,00,000 at 36% for 360 months | Finite and valid EMI |
+| Invalid loan amount | Validation error |
+| Negative interest rate | Validation error |
+| Invalid tenure | Validation error |
+| Amortization final balance | Zero after final installment |
+
+Run the test suite using:
 
 ```bash
 npm test
@@ -71,89 +290,44 @@ npm test
 
 ---
 
-## Production Build
+## Privacy
 
-Build the optimized production bundle into `dist/`:
+EMIWISE performs its financial calculations directly in the user's browser.
 
-```bash
-npm run build
-```
+No backend, authentication or external financial API is required for the calculator.
 
-Preview the production build locally:
-
-```bash
-npm run preview
-```
-
----
-
-## EMI Formula Explanation
-
-EMIWISE uses the standard reducing-balance EMI formula:
-
-```text
-EMI = P × r × (1 + r)^n / ((1 + r)^n − 1)
-```
-
-Where:
-- **P** = Principal loan amount
-- **r** = Monthly interest rate (`annualRate / 12 / 100`)
-- **n** = Total number of monthly installments
-
-**Zero-Interest Edge Case (`r = 0`):**
-
-```text
-EMI = P / n
-```
-
-Total Payment is `EMI × n`, and Total Interest Payable is `Total Payment − P`. Full floating-point precision is preserved internally and rounded only for display using `Intl.NumberFormat('en-IN')`.
-
----
-
-## Validation Rules
-
-| Field | Minimum | Maximum | Notes |
-| --- | --- | --- | --- |
-| **Loan Amount** | `₹1,000` | `₹10,00,00,000` (₹10 Crore) | Must be a valid positive number; non-empty |
-| **Interest Rate** | `0%` p.a. | `36%` p.a. | Step `0.1%`; rejects negative or non-numeric values |
-| **Loan Tenure** | `1` month | `360` months (30 years) | Whole months via Years/Months inputs, slider, or presets |
-
----
-
-## Project Structure
-
-```text
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── components/
-│   │   ├── AmortizationSchedule.jsx
-│   │   ├── BreakdownChart.jsx
-│   │   ├── EMIResults.jsx
-│   │   ├── Footer.jsx
-│   │   ├── Header.jsx
-│   │   ├── Hero.jsx
-│   │   ├── LoanCalculator.jsx
-│   │   └── LoanInput.jsx
-│   ├── utils/
-│   │   ├── calculateEMI.js
-│   │   ├── formatCurrency.js
-│   │   └── validation.js
-│   ├── App.css
-│   ├── App.jsx
-│   ├── index.css
-│   └── main.jsx
-├── tests/
-│   └── emi.test.js
-├── index.html
-├── package.json
-└── vite.config.js
-```
+Loan inputs are processed locally rather than transmitted to a server.
 
 ---
 
 ## Future Improvements
 
-- **Prepayment & Part-Payment Modeling:** Simulate lump-sum prepayments and view tenure or EMI reduction impact.
-- **Loan Comparison Mode:** Side-by-side comparison of two loan offers with differing interest rates or tenures.
-- **Yearly Amortization Summary:** Toggle between monthly and annual aggregated repayment views.
+Potential enhancements include:
+
+- Loan comparison between multiple scenarios.
+- Prepayment and early loan closure calculator.
+- Downloadable PDF repayment reports.
+- Additional loan types and repayment options.
+- More advanced financial planning tools.
+
+---
+
+## Author
+
+**Phaneendra Kanduri**
+
+B.Tech Computer Science and Engineering — Cyber Security
+
+- **GitHub:** [Phaneendra2005](https://github.com/Phaneendra2005)
+- **LinkedIn:** [Phaneendra Kanduri](https://www.linkedin.com/in/phaneendra-kanduri/)
+- **Portfolio:** [Personal Portfolio](https://phaneendra2005.github.io/phaneendra-portfolio/)
+
+---
+
+<p align="center">
+  <strong>EMIWISE</strong>
+  <br />
+  Clarity in every payment.
+  <br /><br />
+  Built with React and JavaScript.
+</p>
