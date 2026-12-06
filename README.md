@@ -44,6 +44,10 @@ The application combines accurate reducing-balance financial calculations with a
 
 ![EMIWISE Mobile Screenshot 2](screenshots/emiwise-mobile2.png)
 
+### Financial Breakdown
+
+![EMIWISE Financial Breakdown](screenshots/emiwise-breakdown.png)
+
 ---
 
 ## Features
